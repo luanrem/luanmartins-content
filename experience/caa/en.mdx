@@ -1,0 +1,16 @@
+---
+company: Creative Artists Agency (CAA)
+role: Senior Full-Stack Engineer
+location: Remote
+note: Payment generation for a talent agency's internal deal platform.
+startDate: "2026-09"
+stack: [react, typescript, nodejs, mongodb, azure, kubernetes, jest, vitest, playwright]
+---
+
+- Implemented tiered payment support for television contracts across three repositories: a shared TypeScript payment line generation library, a React and Redux Toolkit deal-management application, and a shared calculation library.
+- Settled the business rules in writing with the product manager and tech lead, and documented the data contract between the application and the library.
+- Publish prerelease versions of each library through Azure Pipelines and pin them in chain from the calculation library to the API and the application, connecting per-branch Kubernetes deployments for end-to-end validation.
+- Write Jest snapshot tests on the library and Vitest tests on the application, and run AI-driven Playwright end-to-end scenarios on review deployments, catching defects before product review.
+- Own the design to persist the library's validation messages on each payment record, comparing storage options (Azure SQL, MongoDB) with the data team and drafting the change on the Node.js (Hapi) API.
+- Work inside a large shared payments handler and a Redux store used by dozens of contract term types, through multi-round reviews with the tech lead and senior engineers in a trunk-based workflow.
+- Work daily with Claude Code in GitHub Codespaces, with custom skills and subagents for domain research and review before production code.

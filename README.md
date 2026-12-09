@@ -56,9 +56,8 @@ Neither the identity nor the language is typed into the frontmatter — a typed
 field can drift between two files, a folder cannot. Because the folder never
 appears in a URL, renaming it breaks nothing.
 
-The key is the **item's** identity, not the company's: three roles at the same
-employer are `exxonmobil-full-stack`, `exxonmobil-software-engineer` and
-`exxonmobil-trainee`.
+The key is the **item's** identity, not the company's: two roles at the same
+employer are `exxonmobil-full-stack` and `exxonmobil-software-engineer`.
 
 Images are not committed; they live on a CDN, keyed by the same
 `<type>/<key>` structure — see [Images](#images).
