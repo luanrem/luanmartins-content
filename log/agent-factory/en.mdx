@@ -1,0 +1,84 @@
+---
+title: Start from the problem, not the tool
+description: "We have to start from the problem, not from the solution: the agent factory I built with Paperclip."
+slug: agent-factory
+date: 2026-12-29
+tags: [ai, automation, self-hosting]
+---
+
+## Solve what?
+
+Paperclip is a tool where you create agents, and those agents work and talk to each other according to the rules you set. I saw a lot of people using it to create companies. This whole creating companies thing is really ridiculous, because almost nobody has a good use for it.
+
+It's the same thing as when I was setting up [Hermes](/en/log/hermes-on-vps). People kept saying: "wow, Hermes is going to solve my life". Solve what? People don't have anything to solve. They just want to set it up and watch something work like magic, blinking on the screen, when nothing is actually happening.
+
+We have to start from the problem, not from the solution.
+
+## My problem
+
+I wanted to try Paperclip, but the problem came first.
+
+I realized that coding with AI, vibe coding, doesn't help me grow technically, because I end up depending on it too much. That has always been a crisis of mine, and now I want to solve it.
+
+I follow [a workflow](https://github.com/mattpocock/skills), the one from [Matt Pocock](https://www.mattpocock.com/). I changed a few things in it, because there's a part I use when I'm coding by hand, which is for learning about the technology. On top of the spec, I added a "to tech spec" step, which creates a technical spec, and in it there's an "I need to study this a bit more" part. That part is there so I'm always growing.
+
+But there are some things I don't want to learn. I just want the AI to do them and keep the standards. For example, sometimes I want to make a website to test something of mine that I'm not going to publish.
+
+For that, I already had the workflow ready. If I just follow along and accept the recommended answers, it creates the application for me, with a good architecture, with everything right. The only thing missing was where to run it so it would be automatic. Then I thought: I have a VPS, why don't I put it there?
+
+## The factory
+
+I got Paperclip running and tested it with 2 agents. Then another idea came up: why don't I use Matt Pocock's entire workflow in there?
+
+So I split it into 5 agents. I really like The Lord of the Rings, so I named them after the characters:
+
+- **Aragorn**, who manages.
+- **Elrond**, who is the planner.
+- **Celebrimbor**, who is the engineer.
+- **Gandalf**, who approves the pull requests.
+- **Bilbo**, who is the librarian.
+
+I wanted to leave the agents coding and still have them ask me questions along the way, so I wouldn't be left out.
+
+My Hermes is connected to my Slack, and Slack lets you create buttons. All I have to do is click. But before I answer, I need a text I can read and understand. Otherwise, sometimes it asks me: do you want the submit button pink or blue? I don't know which button that is, or which part of the code it's talking about.
+
+So every time an agent has a question, it sends a notification to Hermes. Hermes reads what the agent is doing and sends it to me on Slack, as questions, in a channel I created just for that.
+
+The project I picked for the factory to build is Ticketree, a VS Code extension that manages my commits and my projects. With it I can work in parallel, on several tickets, with Claude Code and already linked to GitHub. It's just for me, I don't want to publish it for anyone.
+
+## What does it need you for?
+
+I can follow the workflow without thinking. But I wanted to solve that problem too: I want to be part of it. This is a new skill engineers need to have, being part of the decisions and the features. Otherwise it's just an AI doing the work, and you're just cowboy coding. What does it need you for? The AI does it. And we're engineers. We're not just anybody.
+
+I need to know which features I'm building, and know each one much more deeply than before. I need to take on part of the Project Manager's skills, and the engineer's part too.
+
+What I want from the tool matters more than the way it is, or than what the AI is doing.
+
+## What broke
+
+The factory kept building and I kept improving it. Along the way, I found several problems:
+
+- **Memory.** The server ran out of RAM, because the factory was running too many things in parallel. I had to raise it to 6 GB.
+- **Tests.** They took too long, and we had to improve that part.
+- **Pull requests.** The agents opened them and asked me to review. I changed that: now they approve them themselves, if the tests pass.
+- **GitHub.** I hit the CI/CD limit. Now the factory is stuck, and I have to wait for the month to end, because I'm not going to pay.
+
+But it turned out really nice, really cool.
+
+## Two paths
+
+There are two paths. The first is the project I'm going to do to learn, to develop myself and be a better architect. The second is the personal projects that I'm not going to sell and don't want people to access, that will only ever be my own tools. For those, I don't need a super complex architecture, I want the AI to do it.
+
+That's what the famous vibe coding is for: coding something over the weekend without worrying about all the engineering behind it. Today AI lets us do that.
+
+At my job, on the other hand, I have to know exactly what is being done and how it's being done. And if one day I really need to work on Ticketree myself, then yes, I'll go after it and learn about the code.
+
+That skill, going after the code and learning about the application, belongs to the first path, the projects that don't depend only on AI. Mine is Colapso.
+
+Colapso ("collapse" in Portuguese) is a project I'm going to do, based on breaking a system. It's going to be something like an exchange, a crypto trading platform. With every step I implement, I'm going to break it somehow, which is why it's called Colapso. Then I implement an architecture system and say why it's that one. Then I go and break it again. And so on, so I keep learning and showing what I know.
+
+## Do it, get it wrong, fix it
+
+I wouldn't do anything differently with the factory. There's no way to figure this out from scratch, you have to go step by step. That's part of engineering: you do it, get it wrong, fix it, do it again, get it wrong, fix it.
+
+I really like a comparison Fábio Akita makes with [Iron Man](https://www.akitaonrails.com/2026/04/15/como-falar-com-o-claude-code-efetivamente/) (the post is in Portuguese). His last armor is the Mark 85, because he built 85 of them. That's what an engineer does: several versions, and keeps fixing and improving.

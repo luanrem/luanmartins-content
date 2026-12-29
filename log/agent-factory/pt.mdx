@@ -1,0 +1,84 @@
+---
+title: Partir do problema, não da ferramenta
+description: "A gente tem que partir do problema, e não da solução: a fábrica de agentes que eu montei com o Paperclip."
+slug: fabrica-de-agentes
+date: 2026-12-29
+tags: [ai, automation, self-hosting]
+---
+
+## Resolver o quê?
+
+Paperclip é uma ferramenta em que você cria agentes, e esses agentes vão trabalhando e conversando entre si de acordo com a regra que você coloca ali. Eu vi muita gente usando para criar empresas. Essa questão de criar empresas é muito ridícula, porque quase ninguém tem um bom uso para isso.
+
+É a mesma coisa de quando eu estava implementando o [Hermes](/pt/log/hermes-na-vps). As pessoas falavam: "nossa, o Hermes vai resolver minha vida". Resolver o quê? As pessoas não têm o que resolver. Elas só querem implementar e ver um negócio funcionando como mágica, piscando na tela, sendo que não está acontecendo nada.
+
+A gente tem que partir do problema, e não da solução.
+
+## O meu problema
+
+Eu tinha vontade de testar o Paperclip, mas o problema veio antes.
+
+Eu percebi que codar com IA, em vibe coding, não me ajuda a crescer tecnicamente, porque eu fico dependendo muito dela. Isso sempre foi uma crise minha, e agora eu quero resolver.
+
+Eu sigo [um fluxo](https://github.com/mattpocock/skills), que é o do [Matt Pocock](https://www.mattpocock.com/). Alterei algumas coisas nele, porque tem uma parte que eu uso quando estou codando na mão, que é para aprender sobre a tecnologia. Além da spec, eu coloquei um "to tech spec", que cria uma spec técnica, e nela tem a parte "preciso estudar um pouco mais isso". Essa parte serve para eu sempre estar crescendo.
+
+Só que tem algumas coisas que eu não quero aprender. Eu só quero que a IA faça e mantenha os padrões. Por exemplo, às vezes eu quero fazer um site para testar um negócio meu, que eu não vou publicar.
+
+Para isso eu já tinha o fluxo pronto. Se eu só vou seguindo e aceito as respostas recomendadas, ele cria a aplicação para mim, com uma boa arquitetura, com tudo certo. Só faltava onde rodar isso para deixar automático. Daí eu pensei: eu tenho uma VPS, por que eu não coloco lá?
+
+## A fábrica
+
+Eu coloquei o Paperclip para funcionar e testei com 2 agentes. Daí surgiu outra ideia: por que eu não uso o fluxo do Matt Pocock inteiro ali?
+
+Então eu separei em 5 agentes. Eu gosto muito de Senhor dos Anéis, então dei o nome deles:
+
+- **Aragorn**, que é quem gerencia.
+- **Elrond**, que é o planejador.
+- **Celebrimbor**, que é o engenheiro.
+- **Gandalf**, que é quem aprova os pull requests.
+- **Bilbo**, que é o bibliotecário.
+
+Eu queria deixar os agentes codando e, ainda assim, que eles fossem me fazendo perguntas, para eu não ficar de lado.
+
+O meu Hermes está conectado no meu Slack, e no Slack dá para criar botões. Eu só preciso clicar. Só que, antes de responder, eu preciso de um texto que eu consiga ler e entender. Senão, às vezes ele me pergunta: você quer o botão de submit rosa ou azul? Eu não sei que botão é esse, nem de qual parte do código ele está falando.
+
+Então, toda vez que um agente tem uma pergunta, ele manda uma notificação para o Hermes. O Hermes lê o que ele está fazendo e me manda no Slack, em forma de perguntas, num canal que eu criei só para isso.
+
+O projeto que eu escolhi para a fábrica fazer é o Ticketree, uma extensão do VS Code que gerencia os meus commits e os meus projetos. Com ela eu posso trabalhar em paralelo, em vários tickets, com o Claude Code e já linkado com o GitHub. Ele é só para mim, eu não quero publicar para ninguém.
+
+## Para que precisa de você?
+
+Eu posso seguir o fluxo sem pensar. Mas eu quis resolver esse problema também: eu quero fazer parte. Essa é uma skill nova que o engenheiro precisa ter, que é fazer parte das decisões e das funcionalidades. Senão é só uma IA fazendo, e você vira um go horse. Para que precisa de você? A IA faz. E a gente é engenheiro. A gente não é uma pessoa qualquer.
+
+Eu preciso saber quais são as features que eu estou fazendo, e conhecer cada funcionalidade muito mais a fundo do que antes. Parte das skills de Project Manager eu preciso assumir, e também a parte do engenheiro.
+
+A minha vontade em cima da ferramenta é maior do que o jeito que ela está, ou do que a IA está fazendo.
+
+## O que quebrou
+
+A fábrica foi fazendo e eu fui aprimorando. No caminho, eu descobri vários problemas:
+
+- **Memória.** Faltou RAM no servidor, porque a fábrica estava executando muita coisa em paralelo. Tive que aumentar para 6 GB.
+- **Testes.** Demoravam muito, e a gente teve que melhorar essa parte.
+- **Pull requests.** Os agentes abriam e pediam para eu revisar. Mudei isso: agora eles mesmos aprovam, se os testes derem certo.
+- **GitHub.** Cheguei no limite do CI/CD. Agora a fábrica está travada, e eu preciso esperar o mês passar, porque não vou pagar.
+
+Mas ficou bem bonito, bem legal.
+
+## Dois caminhos
+
+Existem dois caminhos. O primeiro é o projeto que eu vou fazer para aprender, para me desenvolver e ser um arquiteto melhor. O segundo são os projetos pessoais que eu não vou vender e que eu não quero que as pessoas acessem, que vão ser só ferramenta minha. Nesses, eu não preciso de uma arquitetura super complexa, eu quero que a IA faça.
+
+É para isso que serve o famoso vibe coding: codar algo no final de semana sem se preocupar com toda a parte de engenharia por trás. Hoje a IA deixa a gente fazer isso.
+
+Já no meu trabalho, eu tenho que saber exatamente o que está sendo feito e como está sendo feito. E se um dia eu precisar muito mexer no Ticketree, aí sim eu vou correr atrás e aprender sobre o código.
+
+Essa skill, de correr atrás do código e aprender sobre a aplicação, é do primeiro caminho, dos projetos que não dependem só da IA. O meu é o Colapso.
+
+Colapso é um projeto que eu vou fazer, baseado em quebrar um sistema. Ele vai ser como se fosse uma exchange, um home broker de cripto. A cada passo que eu implementar, eu vou quebrar ele de algum jeito, por isso que chama Colapso. Daí eu implemento um sistema de arquitetura e digo o porquê de ser esse. Depois eu vou lá e quebro de novo. E assim vai indo, para eu ir aprendendo e demonstrando meu conhecimento.
+
+## Faz, erra, arruma
+
+Eu não faria nada diferente na fábrica. Não tem como descobrir isso do zero, você tem que fazer ponto a ponto. Isso faz parte da engenharia: você faz, erra, arruma, faz de novo, erra, arruma.
+
+Eu gosto muito de uma comparação do Fábio Akita com o [Homem de Ferro](https://www.akitaonrails.com/2026/04/15/como-falar-com-o-claude-code-efetivamente/). A última armadura dele é a Mark 85, porque ele fez 85. É isso que o engenheiro faz: várias versões, e vai arrumando e aprimorando.
